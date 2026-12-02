@@ -6,3 +6,4 @@ __pycache__/
 *.pyo
 *.pyd
 .python-version
+.ruff.cache

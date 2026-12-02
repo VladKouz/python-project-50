@@ -5,7 +5,7 @@ build:
 	uv build
 
 go:
-	uv run gendiff file1 file2
+	uv run gendiff data/file1.json data/file2.json
 
 help:
 	uv run gendiff -h --dev

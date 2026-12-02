@@ -1,9 +1,12 @@
-from gendiff.modules import module_gendiff
+from gendiff.modules.module_gendiff import main as run_program
+from gendiff import generate_diff
 
 
 def main():
 
-    module_gendiff.intro()
+    print(generate_diff())
+
+    run_program()
 
        
 
