@@ -8,16 +8,16 @@ go:
 	uv run gendiff file1 file2
 
 help:
-	uv run gendiff -h
+	uv run gendiff -h --dev
 
 package-install:
 	uv tool install dist/*.whl
 
 lint:
-	uv run ruff check gendiff
+	uv run ruff check src/gendiff
 
 lint-fix:
-	uv run ruff check --fix gendiff
+	uv run ruff check --fix src/gendiff
 
 reinstall:
 	uv tool install --force dist/*.whl
