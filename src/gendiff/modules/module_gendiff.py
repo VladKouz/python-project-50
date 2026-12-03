@@ -3,10 +3,9 @@ import argparse
 from gendiff import generate_diff
 from gendiff.modules.file_reading import read_json_file
 
-#from gendiff.modules.generate_diff import gen_diff as generate_diff
 
+def run_program():
 
-def start():
     '''
     class argparse.ArgumentParser(prog=None, usage=None, description=None, epilog=None, parents=[], formatter_class=argparse.HelpFormatter, prefix_chars='-', fromfile_prefix_chars=None, argument_default=None, conflict_handler='error', add_help=True, allow_abbrev=True, exit_on_error=True, *, suggest_on_error=True, color=True)
     '''
@@ -28,14 +27,7 @@ def start():
 )
 
     args = parser.parse_args()
-
-    return args
-
-def run_program():
-
-    args = start()
-    print(args)
-
+  
     file1 = read_json_file(args.first_file)
     file2 = read_json_file(args.second_file)
 
@@ -47,11 +39,6 @@ def run_program():
 
     #####
     print(diff)
-    #
-    #if "--help" in sys.argv or "-h" in sys.argv:
-    #   print(args)
-    #   parser.print_help()
-
 
 def main():
     run_program()
