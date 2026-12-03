@@ -1,7 +1,10 @@
 import argparse
-from gendiff.modules.generate_diff import gen_diff as generate_diff
-from gendiff.modules.file_reading import read_json_file
+
 from gendiff import generate_diff
+from gendiff.modules.file_reading import read_json_file
+
+#from gendiff.modules.generate_diff import gen_diff as generate_diff
+
 
 def start():
     '''
@@ -48,6 +51,7 @@ def run_program():
     #if "--help" in sys.argv or "-h" in sys.argv:
     #   print(args)
     #   parser.print_help()
+
 
 def main():
     run_program()

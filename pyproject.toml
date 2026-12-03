@@ -1,7 +1,7 @@
 [project]
 name = "gendiff"
 version = "0.1.0"
-description = "Add your description here"
+description = "Gendiff: project#2 during the Hexlet course"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = []
@@ -18,3 +18,8 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
+
+[tool.coverage.report]
+# Порог покрытия: ниже него `make test-coverage` падает,
+# и сборка в CI краснеет вместе с ним
+fail_under = 80
