@@ -1,4 +1,5 @@
 from gendiff.modules.file_reading import read_json_file
+
 FILE_PATH = 'src/gendiff/modules/tests/test_data/file1.json'
 
 
