@@ -7,3 +7,5 @@ __pycache__/
 *.pyd
 .python-version
 .ruff.cache
+.coverage
+coverage.xml
