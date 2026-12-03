@@ -11,7 +11,7 @@ test:
 	uv run pytest -v src/gendiff/modules/tests
 
 test-coverage:
-	uv run pytest --python-project-50 --cov-report term --cov-report xml
+	uv run pytest --cov=gendiff --cov-report term --cov-report xml
 
 go:
 	uv run gendiff data/file1.json data/file2.json
