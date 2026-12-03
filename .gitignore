@@ -9,3 +9,4 @@ __pycache__/
 .ruff.cache
 .coverage
 coverage.xml
+old_files/

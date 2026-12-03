@@ -1,18 +1,42 @@
 import argparse
+import json
 
-from gendiff import generate_diff
-from gendiff.modules.file_reading import read_json_file
+ENCODING = 'utf-8'
+TRANSLATE_SIGNS = {"-": "- ", "+": "+ ", "=": "  "}
+PROG_USAGE = "usage: gendiff [-h] [-f FORMAT] first_file second_file"
+PROG_DESCRIPTION = "Compares two configuration files and shows a difference."
 
+
+def read_json_file(file_path):
+    with open(file_path, 'r', encoding=ENCODING) as file:
+        return json.load(file)
+        #return json.dump(file.read())
+    
+def generate_diff(file1, file2):  
+    diff = {}
+    all_keys = sorted(set(file1.keys()) | set(file2.keys()))
+    for key in all_keys:
+        if key not in file1:
+            diff[key] = {"+": file2[key]}
+        elif key not in file2:
+            diff[key] = {"-": file1[key]}
+        elif file1[key] != file2[key]:
+            diff[key] = {"-": file1[key], "+": file2[key]}
+        else:
+            diff[key] = {"=": file1[key]}
+    
+    result = [] 
+    for key, changes in diff.items():
+        for sign, value in changes.items():
+            result.append(f"{TRANSLATE_SIGNS[sign]}{key}: {value}")
+    return "\n".join(result)
 
 def run_program():
 
-    '''
-    class argparse.ArgumentParser(prog=None, usage=None, description=None, epilog=None, parents=[], formatter_class=argparse.HelpFormatter, prefix_chars='-', fromfile_prefix_chars=None, argument_default=None, conflict_handler='error', add_help=True, allow_abbrev=True, exit_on_error=True, *, suggest_on_error=True, color=True)
-    '''
     parser = argparse.ArgumentParser(
         prog = None,
-        usage = "usage: gendiff [-h] [-f FORMAT] first_file second_file",
-        description="Compares two configuration files and shows a difference.",
+        usage = PROG_USAGE,
+        description=PROG_DESCRIPTION,
         epilog=None,
         add_help=True
         )
