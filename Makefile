@@ -14,7 +14,7 @@ test-coverage:
 	uv run pytest --cov=gendiff --cov-report term --cov-report xml
 
 go:
-	uv run gendiff data/file1.json data/file2.json
+	uv run gendiff -f json data/file3.json data/file4.json
 
 help:
 	uv run gendiff -h --dev

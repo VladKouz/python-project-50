@@ -1,8 +1,9 @@
 import sys
 
-from gendiff import generate_diff, read_json_file, run_program
+from gendiff import generate_diff, read_json_file, read_yaml_file, run_program
 
-SIMPLE_FILE_PATH = 'src/gendiff/modules/tests/test_data/simple_file.json'
+SIMPLE_JSON_FILE_PATH = 'src/gendiff/modules/tests/test_data/simple_file.json'
+SIMPLE_YAML_FILE_PATH = 'src/gendiff/modules/tests/test_data/simple_file.yaml'
 RESOLVED_SIMPLE_FILE_PATH = 'src/gendiff/modules/tests/test_data/resolved_simple.txt'
 RESOLVED_SIMPLE = {'host': 'hexlet.io', 'timeout': 50, 'proxy': '123.234.53.22', 'follow': False}
 ENCODING = 'utf-8'
@@ -11,7 +12,13 @@ def test_read_json_file():
     #with open(RESOLVED_SIMPLE_FILE_PATH, 'r', encoding=ENCODING) as file:
     #    expected = "\n".join(file.readlines())
     expected = RESOLVED_SIMPLE
-    actual = read_json_file(SIMPLE_FILE_PATH)
+    actual = read_json_file(SIMPLE_JSON_FILE_PATH)
+    assert isinstance(actual, dict)
+    assert actual == expected
+
+def test_read_yaml_file():
+    expected = RESOLVED_SIMPLE
+    actual = read_yaml_file(SIMPLE_YAML_FILE_PATH)
     assert isinstance(actual, dict)
     assert actual == expected
 

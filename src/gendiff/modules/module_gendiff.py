@@ -1,6 +1,8 @@
 import argparse
 import json
 
+import yaml
+
 ENCODING = 'utf-8'
 TRANSLATE_SIGNS = {"-": "- ", "+": "+ ", "=": "  "}
 PROG_USAGE = "usage: gendiff [-h] [-f FORMAT] first_file second_file"
@@ -11,6 +13,10 @@ def read_json_file(file_path):
     with open(file_path, 'r', encoding=ENCODING) as file:
         return json.load(file)
         #return json.dump(file.read())
+
+def read_yaml_file(file_path):
+    with open(file_path, 'r', encoding=ENCODING) as file:
+        return yaml.safe_load(file)
     
 def generate_diff(file1, file2):  
     diff = {}
@@ -47,20 +53,26 @@ def run_program():
         metavar="FORMAT",          # именно это слово будет в справке: FORMAT
         type=str,
         choices=["json", "csv", "text"],  # можно убрать choices, если не нужны ограничения
-        help="set format of output"
-)
+        help="set format of output" 
+        )
 
     args = parser.parse_args()
-  
-    file1 = read_json_file(args.first_file)
-    file2 = read_json_file(args.second_file)
 
-    #####
+    if args.format == "json":
+        file1 = read_json_file(args.first_file)
+        file2 = read_json_file(args.second_file)
+    elif args.format == "yaml":
+        file1 = read_yaml_file(args.first_file)
+        file2 = read_yaml_file(args.second_file)
+    else:
+        file1 = read_json_file(args.first_file)
+        file2 = read_json_file(args.second_file)
+
+    print("Generating diff of files...")
     print(file1)
     print(file2)
-
+    print("Diff content:") 
     diff = generate_diff(file1, file2)
-
     #####
     print(diff)
 
