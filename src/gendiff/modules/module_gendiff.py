@@ -5,6 +5,7 @@ import yaml
 
 ENCODING = 'utf-8'
 TRANSLATE_SIGNS = {"-": "- ", "+": "+ ", "=": "","*": ""}
+
 PROG_USAGE = "usage: gendiff [-h] [-f FORMAT] first_file second_file"
 PROG_DESCRIPTION = "Compares two configuration files and shows a difference."
 
@@ -18,9 +19,6 @@ def read_yaml_file(file_path):
     with open(file_path, 'r', encoding=ENCODING) as file:
         return yaml.safe_load(file)
 
-def read_text_file(file_path):
-    with open(file_path, 'r', encoding=ENCODING) as file:
-        return json.loads(file.read())
 '''
 diff = {dif_marker+str(key): {'key': str,
         'diff_marker': str, # + - = * 
@@ -124,21 +122,13 @@ def generate_diff(file1, file2, format="stylish"):
 
 def arg_parse():
     parser = argparse.ArgumentParser(
-        prog = None,
         usage = PROG_USAGE,
         description=PROG_DESCRIPTION,
-        epilog=None,
         add_help=True
     )
     parser.add_argument("first_file", help="First configuration file")
     parser.add_argument("second_file", help="Second configuration file")
-    parser.add_argument(
-        "-f", "--format",
-        metavar="FORMAT",
-        type=str,
-        choices=["json", "yaml", "text"],
-        help="set format of output" 
-    )
+    parser.add_argument("-f", "--format", metavar="FORMAT", type=str, choices=["json", "yaml"], help="set format of output")
 
     return parser.parse_args()
 
@@ -150,9 +140,7 @@ def run_program():
         read_stream = read_json_file
     elif args.format == "yaml":
         read_stream = read_yaml_file
-    else:
-        read_stream = read_text_file
-    
+
     file1, file2 = read_stream(args.first_file), read_stream(args.second_file)
     print(generate_diff(file1, file2),'stylish')
 
