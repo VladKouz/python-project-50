@@ -8,7 +8,7 @@ build:
 	uv build
 
 test:
-	uv run pytest -vv -s src/gendiff/modules/tests
+	uv run pytest -vv -s tests
 
 test-coverage:
 	uv run pytest --cov=gendiff --cov-report term --cov-report xml
@@ -27,9 +27,6 @@ go3:
 
 go4:
 	uv run gendiff -f json data/file1.json data/file2.json
-
-help:
-	uv run gendiff -h --dev
 
 package-install:
 	uv tool install dist/*.whl

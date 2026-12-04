@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from gendiff import (
+from gendiff.module_gendiff import (
     generate_diff,
     make_diff,
     read_json_file,
