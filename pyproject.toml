@@ -9,7 +9,7 @@ dependencies = [
 ]
 
 [project.scripts]
-gendiff = "gendiff:run_program"
+gendiff = "scripts.gendiff:main"
 
 [build-system]
 requires = ["hatchling"]

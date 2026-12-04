@@ -40,3 +40,6 @@ def stylish(value, replacer=' ', spaces_count=4):
         return result
 
     return f'{{\n{walk(value, 1)}}}'
+
+def plain(value):
+    pass
