@@ -8,7 +8,7 @@ build:
 	uv build
 
 test:
-	uv run pytest -vv src/gendiff/modules/tests
+	uv run pytest -vv -s src/gendiff/modules/tests
 
 test-coverage:
 	uv run pytest --cov=gendiff --cov-report term --cov-report xml
