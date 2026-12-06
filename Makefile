@@ -5,6 +5,7 @@ check:
 	uv check
 
 build:
+	rm -rf dist
 	uv build
 
 test:
@@ -29,7 +30,7 @@ go4:
 	uv run gendiff -f json data/file1.json data/file2.json
 
 package-install:
-	uv tool install dist/*.whl
+	uv tool install --force dist/*.whl
 
 lint:
 	uv run ruff check src/gendiff
@@ -37,8 +38,5 @@ lint:
 lint-fix:
 	uv run ruff check --fix src/gendiff
 
-reinstall:
-	uv tool install --force dist/*.whl
-
 uninstall:
-	uv tool uninstall --all
+	uv tool uninstall gendiff

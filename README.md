@@ -52,11 +52,13 @@ options:
 <!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
 
 ### Пример работы::
-Файлы данных file3.json, file4.json, file3.yaml, file4.yaml расположены в папке data в папке проекта.
-```
->>> gendiff -р
->>> gendiff -f json data/file3.json data/file4.json     
->>> gendiff -f yaml data/file3.yaml data/file4.yaml
+Файлы `file3.json`, `file4.json`, `file3.yaml`, `file4.yaml` находятся в папке
+`data` внутри проекта. Выполняйте команды из корня репозитория:
+```bash
+gendiff -h
+gendiff data/file1.json data/file2.json
+gendiff -f json data/file3.json data/file4.json
+gendiff -f yaml data/file3.yaml data/file4.yaml
 ```
 ###  Вывод справки и результатов для json и yaml (asciinema)
 [![asciicast](https://asciinema.org/a/gN6UydAKjGWZPIMR.svg)](https://asciinema.org/a/gN6UydAKjGWZPIMR)
