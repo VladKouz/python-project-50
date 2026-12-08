@@ -25,19 +25,22 @@ def make_diff(file1, file2):
     return diff
 
 
-def generate_diff(file1, file2, format='stylish'):
-    if format == 'stylish':
-        return stylish(make_diff(file1, file2))
-    elif format == 'plain':
-        return plain(make_diff(file1, file2))
-    elif format == 'json':
-        return to_json(make_diff(file1, file2))
-    else:
-        raise ValueError(f'Unknown format: {format}')
+def generate_diff(file_path1, file_path2, format_name='stylish'):
+    data1 = read_file(file_path1)
+    data2 = read_file(file_path2)
+
+    diff = make_diff(data1, data2)
+
+    if format_name == 'stylish':
+        return stylish(diff)
+    if format_name == 'plain':
+        return plain(diff)
+    if format_name == 'json':
+        return to_json(diff)
+    raise ValueError(f'Unknown format: {format_name}')
 
 
 
 def run_program():
     args = arg_parse()
-    file1, file2 = read_file(args.first_file), read_file(args.second_file)
-    print(generate_diff(file1, file2, args.format))
+    print(generate_diff(args.first_file, args.second_file, args.format))

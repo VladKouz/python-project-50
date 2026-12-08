@@ -113,8 +113,8 @@ def test_make_diff_yaml(small_yaml_file1, small_yaml_file2, expected_small):
     ],
 )
 def test_generate_diff_formats(fmt, file1, file2, expected):
-    first = read_file(get_test_data_path(file1))
-    second = read_file(get_test_data_path(file2))
+    first = get_test_data_path(file1)
+    second = get_test_data_path(file2)
     expected_text = read_test_file(expected)
 
     actual = generate_diff(first, second, fmt)
