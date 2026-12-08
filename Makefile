@@ -18,16 +18,22 @@ help:
 	uv run gendiff -h
 
 go1:
-	uv run gendiff -f json data/file3.json data/file4.json
+	uv run gendiff -f stylish data/json_file_1.json data/json_file_2.json
 
 go2:
-	uv run gendiff -f yaml data/file3.yaml data/file4.yaml
+	uv run gendiff -f plain data/json_file_1.json data/json_file_2.json
 
 go3:
-	uv run gendiff -f text data/file3.json data/file4.json
+	uv run gendiff -f plain data/json_file_1.json data/json_file_2.json
 
 go4:
-	uv run gendiff -f json data/file1.json data/file2.json
+	uv run gendiff -f stylish data/yaml_file_1.yaml data/yaml_file_2.yaml
+
+go5:
+	uv run gendiff -f plain data/yaml_file_1.yaml data/yaml_file_2.yaml
+
+go6:
+	uv run gendiff -f json data/yaml_file_1.yaml data/yaml_file_2.yaml
 
 package-install:
 	uv tool install --force dist/*.whl

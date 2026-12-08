@@ -1,0 +1,11 @@
+common:
+  setting1: value1
+  setting2: 200
+  added_in_nested: false
+unchanged: same
+updated: 43
+added:
+  - 1
+  - 2
+  - 3
+null_value: not null anymore

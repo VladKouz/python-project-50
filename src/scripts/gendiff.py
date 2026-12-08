@@ -1,3 +1,5 @@
+# скрипт запуска программы
+
 from gendiff.module_gendiff import run_program
 
 

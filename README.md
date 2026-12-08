@@ -21,21 +21,41 @@
 
 - Python
 
-## Установка
-
+## Установка и удаление
 <!-- Опишите установку: клонирование, зависимости, переменные окружения -->
+Предполагается, что у пользователя установлен менеджер пакетов uv. 
+Проверить:
+```bash
+uv --version
+```
 
+Если нет, то нужно установить
+macOS / Linux:
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+Windows (PowerShell):
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+Сначала клонируем репозиторий
 ```bash
 git clone https://github.com/VladKouz/python-project-50.git
 cd python-project-50
 ```
 
+Потом устанавливаем зависимости и пакет
 ```bash
-make install
-make build
-make package-install
+make install #uv sync
+make build #uv build
+make package-install #uv tool install --force dist/*.whl
 ```
 
+Удаление установленного пакета:
+```bash
+make uninstall #uv tool uninstall gendiff
+```
 
 ## Использование
 ```bash
@@ -52,14 +72,24 @@ options:
 <!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
 
 ### Пример работы::
-Файлы `file3.json`, `file4.json`, `file3.yaml`, `file4.yaml` находятся в папке
+Файлы `json_file_1.json`, `json_file_2.json`, `yaml_file_1.yaml`, `yanml_file_2.yaml` находятся в папке
 `data` внутри проекта. Выполняйте команды из корня репозитория:
 ```bash
 gendiff -h
 gendiff data/file1.json data/file2.json
-gendiff -f json data/file3.json data/file4.json
-gendiff -f yaml data/file3.yaml data/file4.yaml
+gendiff -f stylish data/json_file_1.json data/json_file2.json
+gendiff -f plain data/yaml_file1_1.yaml data/yaml_file_2.yaml
 ```
+Для удобства добавлены 6 вариантов быстрого запуска:
+```bash
+make go1: #uv run gendiff -f stylish data/json_file_1.json data/json_file_2.json
+make go2: #uv run gendiff -f plain data/json_file_1.json data/json_file_2.json
+make go3: #uv run gendiff -f plain data/json_file_1.json data/json_file_2.json
+make go4: #uv run gendiff -f stylish data/yaml_file_1.yaml data/yaml_file_2.yaml
+make go5: #uv run gendiff -f plain data/yaml_file_1.yaml data/yaml_file_2.yaml
+make go6: #uv run gendiff -f json data/yaml_file_1.yaml data/yaml_file_2.yaml
+```
+
 ###  Вывод справки и результатов для json и yaml (asciinema)
 [![asciicast](https://asciinema.org/a/gN6UydAKjGWZPIMR.svg)](https://asciinema.org/a/gN6UydAKjGWZPIMR)
 

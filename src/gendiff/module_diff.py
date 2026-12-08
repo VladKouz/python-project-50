@@ -1,34 +1,33 @@
+# абстракция работы с различиями между файлами
 
-'''
-diff = {dif_marker+str(key): {'key': str,
-        'diff_marker': str, # + - = * 
-        'value' = any,
-        'children' = dict},
-        }
-'''
+def diff_gen_element(key, status, old_value=None, new_value=None, children=None):
+    return {
+        'key': key,
+        'status': status,          # 'added' | 'removed' | 'updated' | 'unchanged' | 'nested' (только если нестед смотрим глубже)
+        'old_value': old_value,
+        'new_value': new_value,
+        'children': children,      # только для 'nested' (мы ищем различия у детей)
+    }
 
-def diff_gen_element(key, diff_marker, element):
-    if isinstance(element, dict) and diff_marker == "*":
-        value, children = None, element
-    else:
-        value, children = element, None
-    return {diff_marker+str(key): {'key': key, 'marker': diff_marker, 'value': value, 'children': children}}
+def diff_add(diff, node):
+    diff[node['key']] = node
 
-def diff_add(diff, diff_element):
-    diff.update(diff_element)
 
-def diff_have_children(diff_element):
-    return diff_element[1]['children'] is not None
+def diff_get_key(node):
+    return node['key']
 
-def diff_get_key(diff_element):
-    return diff_element[1]['key']
+def diff_get_status(node):
+    return node['status']
 
-def diff_get_marker(diff_element):
-    return diff_element[1]['marker']
+def diff_get_old(node):
+    return node['old_value']
 
-def diff_get_value(diff_element):
-    return diff_element[1]['value']
+def diff_get_new(node):
+    return node['new_value']
 
-def diff_get_children(diff_element):
-    return diff_element[1]['children']
+def diff_get_children(node):
+    return node['children']
+
+def diff_have_children(node):
+    return node['children'] is not None
 

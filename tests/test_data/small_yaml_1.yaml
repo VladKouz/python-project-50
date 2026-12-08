@@ -1,0 +1,8 @@
+common:
+  setting1: value1
+  setting2: 200
+unchanged: same
+updated: 42
+removed:
+  nested: true
+null_value: null
