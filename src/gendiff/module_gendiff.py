@@ -1,6 +1,6 @@
 # модуль основной логики - генерация различий, вывод различий по формату, запуск программы
 
-from formatter.module_formatter import plain, stylish, to_json
+from gendiff.formatter.module_formatter import plain, stylish, to_json
 from gendiff.module_cli import arg_parse
 from gendiff.module_diff import diff_add, diff_gen_element
 from gendiff.module_files import read_file
@@ -40,5 +40,4 @@ def generate_diff(file1, file2, format='stylish'):
 def run_program():
     args = arg_parse()
     file1, file2 = read_file(args.first_file), read_file(args.second_file)
-    print(make_diff(file1, file2))
     print(generate_diff(file1, file2, args.format))

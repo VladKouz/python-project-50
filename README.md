@@ -90,8 +90,18 @@ make go5: #uv run gendiff -f plain data/yaml_file_1.yaml data/yaml_file_2.yaml
 make go6: #uv run gendiff -f json data/yaml_file_1.yaml data/yaml_file_2.yaml
 ```
 
-###  Вывод справки и результатов для json и yaml (asciinema)
-[![asciicast](https://asciinema.org/a/gN6UydAKjGWZPIMR.svg)](https://asciinema.org/a/gN6UydAKjGWZPIMR)
+###  Вывод справки (asciinema)
+[![asciicast](https://asciinema.org/a/xQcBsY15nIFq6R4R.svg)](https://asciinema.org/a/xQcBsY15nIFq6R4R)
+
+###  Сравнение json и yaml и вывод в формате stylish (asciinema)
+[![asciicast](https://asciinema.org/a/CrFz1Hr6Yv4GgvJ8.svg)](https://asciinema.org/a/CrFz1Hr6Yv4GgvJ8)
+
+###  Сравнение json и yaml и вывод в формате plain (asciinema)
+[![asciicast](https://asciinema.org/a/bfVAehQOaoYwz5HM.svg)](https://asciinema.org/a/bfVAehQOaoYwz5HM)
+
+###  Сравнение json и yaml и вывод в формате json (asciinema)
+[![asciicast](https://asciinema.org/a/KTUbRK5eizXqO46R.svg)](https://asciinema.org/a/KTUbRK5eizXqO46R)
+
 
 ---
 

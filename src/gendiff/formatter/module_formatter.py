@@ -1,7 +1,15 @@
 # модуль форматирования различий, на вход подаются данные словарей, возвращается строка, которая выводится в основном модуле
 
-from gendiff.module_diff import diff_get_key, diff_get_children, diff_get_status, diff_get_old, diff_get_new
 import json
+
+from gendiff.module_diff import (
+    diff_get_children,
+    diff_get_key,
+    diff_get_new,
+    diff_get_old,
+    diff_get_status,
+)
+
 
 def to_str(value):
     if value is None:

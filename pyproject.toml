@@ -12,7 +12,7 @@ dependencies = [
 packages = ["src/gendiff"]
 
 [project.scripts]
-gendiff = "scripts.gendiff:main"
+gendiff = "gendiff.scripts.gendiff:main"
 
 [build-system]
 requires = ["hatchling"]

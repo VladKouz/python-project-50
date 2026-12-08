@@ -24,7 +24,7 @@ go2:
 	uv run gendiff -f plain data/json_file_1.json data/json_file_2.json
 
 go3:
-	uv run gendiff -f plain data/json_file_1.json data/json_file_2.json
+	uv run gendiff -f json data/json_file_1.json data/json_file_2.json
 
 go4:
 	uv run gendiff -f stylish data/yaml_file_1.yaml data/yaml_file_2.yaml
