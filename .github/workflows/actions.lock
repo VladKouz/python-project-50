@@ -17,7 +17,7 @@ dependencies:
         repo_id: 197814629
     'hexlet/project-action@release':
         ref: 'release'
-        commit: 'sha1-94cb871d15d4ea807ce362a76c3e8575a333f903'
+        commit: 'sha1-4b74ea01992f955a39c512d7afbc75310f4c37d3'
         owner_id: 2685047
         repo_id: 292779472
     'jdx/mise-action@v5.5.0':
