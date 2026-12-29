@@ -72,22 +72,24 @@ options:
 <!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
 
 ### Пример работы::
-Файлы `json_file_1.json`, `json_file_2.json`, `yaml_file_1.yaml`, `yanml_file_2.yaml` находятся в папке
+Файлы `json_file_1.json`, `json_file_2.json`, `yaml_file_1.yaml`, `yaml_file_2.yaml` находятся в папке
 `data` внутри проекта. Выполняйте команды из корня репозитория:
 ```bash
 gendiff -h
-gendiff data/file1.json data/file2.json
-gendiff -f stylish data/json_file_1.json data/json_file2.json
-gendiff -f plain data/yaml_file1_1.yaml data/yaml_file_2.yaml
+gendiff data/json_file_1.json data/json_file_2.json
+gendiff -f stylish data/json_file_1.json data/json_file_2.json
+gendiff -f plain data/yaml_file_1.yaml data/yaml_file_2.yaml
 ```
+При ошибке входных данных утилита выводит сообщение в stderr и завершается с ненулевым кодом.
+
 Для удобства добавлены 6 вариантов быстрого запуска:
 ```bash
-make go1: #uv run gendiff -f stylish data/json_file_1.json data/json_file_2.json
-make go2: #uv run gendiff -f plain data/json_file_1.json data/json_file_2.json
-make go3: #uv run gendiff -f plain data/json_file_1.json data/json_file_2.json
-make go4: #uv run gendiff -f stylish data/yaml_file_1.yaml data/yaml_file_2.yaml
-make go5: #uv run gendiff -f plain data/yaml_file_1.yaml data/yaml_file_2.yaml
-make go6: #uv run gendiff -f json data/yaml_file_1.yaml data/yaml_file_2.yaml
+make go1 # uv run gendiff -f stylish data/json_file_1.json data/json_file_2.json
+make go2 # uv run gendiff -f plain data/json_file_1.json data/json_file_2.json
+make go3 # uv run gendiff -f json data/json_file_1.json data/json_file_2.json
+make go4 # uv run gendiff -f stylish data/yaml_file_1.yaml data/yaml_file_2.yaml
+make go5 # uv run gendiff -f plain data/yaml_file_1.yaml data/yaml_file_2.yaml
+make go6 # uv run gendiff -f json data/yaml_file_1.yaml data/yaml_file_2.yaml
 ```
 
 ###  Вывод справки (asciinema)

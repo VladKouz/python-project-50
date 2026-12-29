@@ -6,7 +6,7 @@ __pycache__/
 *.pyo
 *.pyd
 .python-version
-.ruff.cache
+.ruff_cache
 .coverage
 coverage.xml
 old_files/
