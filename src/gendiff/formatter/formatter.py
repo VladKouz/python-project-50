@@ -3,7 +3,7 @@
 
 import json
 
-from gendiff.module_diff import (
+from gendiff.diff import (
     diff_get_children,
     diff_get_key,
     diff_get_new,
@@ -130,3 +130,16 @@ def node_to_json(node):
 def to_json(diff):
     tree = {key: node_to_json(node) for key, node in diff.items()}
     return json.dumps(tree, indent=4)
+
+
+FORMATTERS = {
+    'stylish': stylish,
+    'plain': plain,
+    'json': to_json,
+}
+
+
+def get_formatter(format_name):
+    if format_name not in FORMATTERS:
+        raise ValueError(f'Unknown format: {format_name}')
+    return FORMATTERS[format_name]

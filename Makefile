@@ -35,6 +35,12 @@ go5:
 go6:
 	uv run gendiff -f json data/yaml_file_1.yaml data/yaml_file_2.yaml
 
+go7:
+	uv run gendiff -f stylish tests/test_data/simple_yaml_1.yaml tests/test_data/simple_yaml_2.yaml
+		
+
+go8:
+
 package-install:
 	uv tool install --force dist/*.whl
 

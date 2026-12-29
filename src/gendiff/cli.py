@@ -5,7 +5,7 @@ import argparse
 
 def arg_parse():
     parser = argparse.ArgumentParser(
-        usage='usage: gendiff [-h] [-f FORMAT] first_file second_file',
+        usage='gendiff [-h] [-f FORMAT] first_file second_file',
         description='Compares two configuration files and shows a difference.',
         add_help=True
     )

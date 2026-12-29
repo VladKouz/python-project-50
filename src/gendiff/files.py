@@ -1,6 +1,7 @@
 # модуль работы c файлами
 
 import json
+import os
 
 import yaml
 
@@ -10,6 +11,7 @@ YAML_EXTS = ('.yml', '.yaml')
 
 
 def read_file(file_path):
+    file_path = os.path.abspath(file_path)
     if str(file_path).endswith(JSON_EXT):
         return read_json_file(file_path)
     elif str(file_path).endswith(YAML_EXTS):

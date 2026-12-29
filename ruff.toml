@@ -4,8 +4,10 @@ line-length = 80
 preview = true
 select = ["E", "F", "I", "C90", "UP", "B", "S", "FURB", "RUF"]
 ignore = [
+    "RUF001",  # игнорировать похожие символы с разными ASCII (кириллица / латиница)
+    "RUF002",
+    "RUF003",
     "FURB118",  # reimplemented-operator: предлагать itemgetter вместо функции
-    # ... ваши прежние игноры, если есть
 ]
 
 
