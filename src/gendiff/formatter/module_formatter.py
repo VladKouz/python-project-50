@@ -1,4 +1,5 @@
-# модуль форматирования различий, на вход подаются данные словарей, возвращается строка, которая выводится в основном модуле
+# модуль форматирования различий, на вход подаются данные словарей, 
+# возвращается строка, которая выводится в основном модуле
 
 import json
 
@@ -29,7 +30,8 @@ def stringify_value(value, depth):
     current_indent = '    ' * depth
     lines = ['{']
     for key, val in value.items():
-        lines.append(f"{current_indent}    {key}: {stringify_value(val, depth + 1)}")
+        lines.append(f"{current_indent}    {key}: "
+                     f"{stringify_value(val, depth + 1)}")
     lines.append(f"{current_indent}}}")
     return '\n'.join(lines)
 
@@ -41,18 +43,31 @@ def stylish(diff, depth=0):
         key = diff_get_key(node)
         status = diff_get_status(node)
         if status == 'unchanged':
-            lines.append(f"{indent}    {key}: {stringify_value(diff_get_old(node), depth + 1)}")
+            lines.append(f"{indent}    {key}: "
+                    f"{stringify_value(diff_get_old(node), depth + 1)}"
+                    )
         elif status == 'removed':
-            lines.append(f"{indent}  - {key}: {stringify_value(diff_get_old(node), depth + 1)}")
+            lines.append(f"{indent}  - {key}: "
+                    f"{stringify_value(diff_get_old(node), depth + 1)}"
+                    )
         elif status == 'added':
-            lines.append(f"{indent}  + {key}: {stringify_value(diff_get_new(node), depth + 1)}")
+            lines.append(f"{indent}  + {key}: "
+                    f"{stringify_value(diff_get_new(node), depth + 1)}"
+                    )
         elif status == 'updated':
-            lines.append(f"{indent}  - {key}: {stringify_value(diff_get_old(node), depth + 1)}")
-            lines.append(f"{indent}  + {key}: {stringify_value(diff_get_new(node), depth + 1)}")
+            lines.append(f"{indent}  - {key}: "
+                    f"{stringify_value(diff_get_old(node), depth + 1)}"
+                    f"\n"
+                    f"{indent}  + {key}: "
+                    f"{stringify_value(diff_get_new(node), depth + 1)}"
+                    )
         else:  # nested
-            lines.append(f"{indent}    {key}: {stylish(diff_get_children(node), depth + 1)}")
+            lines.append(f"{indent}    {key}: "
+                    f"{stylish(diff_get_children(node), depth + 1)}"
+                    )
     lines.append(indent + '}')
     return '\n'.join(lines)
+
 
 def to_plain(value):
     if isinstance(value, dict):
@@ -79,19 +94,24 @@ def plain(diff):
             if status == 'nested':
                 lines.extend(walk(diff_get_children(node), full_path))
             elif status == 'added':
-                lines.append(f"Property '{full_path}' was added with value: {to_plain(diff_get_new(node))}")
+                lines.append(f"Property '{full_path}' "
+                    f"was added with value: "
+                    f"{to_plain(diff_get_new(node))}"
+                )
             elif status == 'removed':
                 lines.append(f"Property '{full_path}' was removed")
             else:
                 lines.append(
                     f"Property '{full_path}' was updated. "
-                    f"From {to_plain(diff_get_old(node))} to {to_plain(diff_get_new(node))}"
+                    f"From {to_plain(diff_get_old(node))}"
+                    f" to {to_plain(diff_get_new(node))}"
                 )
         return lines
     return '\n'.join(walk(diff))
 
+
 def node_to_json(node):
-    """Преобразует узел в словарь с нужными полями, убирая пустые."""
+    """Преобразует узел в словарь c нужными полями, убирая пустые."""
     status = diff_get_status(node)
     result = {'status': status}
     if status == 'nested':

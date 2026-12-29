@@ -1,0 +1,17 @@
+line-length = 80
+
+[lint]
+preview = true
+select = ["E", "F", "I", "C90", "UP", "B", "S", "FURB", "RUF"]
+ignore = [
+    "FURB118",  # reimplemented-operator: предлагать itemgetter вместо функции
+    # ... ваши прежние игноры, если есть
+]
+
+
+[lint.per-file-ignores]
+# В init-модулях допустимы неиспользуемые импорты
+"__init__.py" = ["unused-import"]
+# assert в тестах это норма pytest
+"tests/**" = ["assert"]
+
